@@ -70,7 +70,7 @@ export function RiskScoreGauge({
     <div className="grid gap-6 md:grid-cols-[200px_1fr] md:items-center">
       <div
         className={cn(
-          "flex flex-col items-center justify-center rounded-xl border border-slate-800 bg-slate-950/60 p-4 shadow-lg",
+          "flex flex-col items-center justify-center rounded-xl border border-white/15 bg-black/75 p-4 shadow-lg",
           style.glow
         )}
       >
@@ -80,7 +80,7 @@ export function RiskScoreGauge({
               cx="64"
               cy="64"
               r={radius}
-              stroke="#1e293b"
+              stroke="#1f242c"
               strokeWidth="10"
               fill="none"
             />
@@ -101,7 +101,7 @@ export function RiskScoreGauge({
             <span className="text-3xl font-bold tracking-tight text-white">
               {score}
             </span>
-            <span className="text-[11px] uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] uppercase tracking-wider text-neutral-400">
               out of 100
             </span>
           </div>
@@ -117,7 +117,7 @@ export function RiskScoreGauge({
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
           Evidence Score Breakdown
         </h4>
         {BUCKET_META.map((bucket) => {
@@ -126,17 +126,17 @@ export function RiskScoreGauge({
           return (
             <div key={bucket.key} className="space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-300">{bucket.label}</span>
-                <span className="font-mono text-slate-400">
+                <span className="text-neutral-300">{bucket.label}</span>
+                <span className="font-mono text-neutral-400">
                   {val}/{bucket.max}
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-900">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${pct}%`,
-                    backgroundColor: val > 0 ? style.stroke : "#334155",
+                    backgroundColor: val > 0 ? style.stroke : "#262626",
                   }}
                 />
               </div>

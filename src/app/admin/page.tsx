@@ -94,8 +94,8 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex items-center gap-2 text-sm text-slate-300">
-          <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
+        <div className="flex items-center gap-2 text-sm text-neutral-300">
+          <Loader2 className="h-4 w-4 animate-spin text-lime-400" />
           <span>Loading CyberCamp Admin Console...</span>
         </div>
       </div>
@@ -122,11 +122,11 @@ export default function AdminDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-white">
-            <Shield className="h-6 w-6 text-cyan-400" />
+            <Shield className="h-6 w-6 text-lime-400" />
             Admin Console &amp; Rule Manager
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
-            Storage: <span className="font-mono text-cyan-300">{data.storage_mode}</span>
+          <p className="mt-1 text-xs text-neutral-400">
+            Storage: <span className="font-mono text-lime-300">{data.storage_mode}</span>
             {data.demo_admin_mode && " • Local Demo Admin Mode active"}
           </p>
         </div>
@@ -134,27 +134,27 @@ export default function AdminDashboardPage() {
 
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-          <p className="text-xs text-slate-400">Saved Scans</p>
+        <div className="rounded-2xl border border-white/10 bg-neutral-950/75 p-4">
+          <p className="text-xs text-neutral-400">Saved Scans</p>
           <p className="mt-1 text-2xl font-bold text-white">
             {data.analytics.total_saved_scans}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-          <p className="text-xs text-slate-400">Pending Reports</p>
+        <div className="rounded-2xl border border-white/10 bg-neutral-950/75 p-4">
+          <p className="text-xs text-neutral-400">Pending Reports</p>
           <p className="mt-1 text-2xl font-bold text-amber-300">
             {data.analytics.pending_reports}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-          <p className="text-xs text-slate-400">Verified Alerts</p>
+        <div className="rounded-2xl border border-white/10 bg-neutral-950/75 p-4">
+          <p className="text-xs text-neutral-400">Verified Alerts</p>
           <p className="mt-1 text-2xl font-bold text-emerald-300">
             {data.analytics.approved_alerts}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-          <p className="text-xs text-slate-400">Active Detection Rules</p>
-          <p className="mt-1 text-2xl font-bold text-cyan-300">
+        <div className="rounded-2xl border border-white/10 bg-neutral-950/75 p-4">
+          <p className="text-xs text-neutral-400">Active Detection Rules</p>
+          <p className="mt-1 text-2xl font-bold text-lime-300">
             {data.analytics.active_rules}/{data.analytics.total_rules}
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
 
       {/* Risk Distribution + Eval Summary */}
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <section className="space-y-3 rounded-2xl border border-white/10 bg-neutral-950/75 p-5">
           <h2 className="text-sm font-semibold text-white">
             Saved Scan Risk Distribution
           </h2>
@@ -171,11 +171,11 @@ export default function AdminDashboardPage() {
             const pct = Math.round((count / maxRiskCount) * 100);
             return (
               <div key={lvl} className="space-y-1 text-xs">
-                <div className="flex justify-between capitalize text-slate-300">
+                <div className="flex justify-between capitalize text-neutral-300">
                   <span>{lvl}</span>
                   <span className="font-mono">{count}</span>
                 </div>
-                <div className="h-2 rounded-full bg-slate-800">
+                <div className="h-2 rounded-full bg-neutral-900">
                   <div
                     className={cn(
                       "h-full rounded-full",
@@ -195,25 +195,25 @@ export default function AdminDashboardPage() {
           })}
         </section>
 
-        <section className="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <section className="space-y-2 rounded-2xl border border-white/10 bg-neutral-950/75 p-5">
           <h2 className="text-sm font-semibold text-white">
             105-Sample Synthetic Benchmark Target
           </h2>
-          <p className="text-xs leading-relaxed text-slate-300">
+          <p className="text-xs leading-relaxed text-neutral-300">
             CyberCamp&apos;s evaluation suite tests 35 phishing messages, 20
             digital arrest scams, 20 deceptive URLs, 10 app permission profiles,
             and 20 benign/educational controls via{" "}
-            <code className="text-cyan-300">npm.cmd run eval</code>.
+            <code className="text-lime-300">npm.cmd run eval</code>.
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-            <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-              <span className="text-slate-400">Dataset Coverage</span>
+            <div className="rounded-xl border border-white/10 bg-[#050608] p-3">
+              <span className="text-neutral-400">Dataset Coverage</span>
               <p className="font-mono text-sm font-bold text-white">
                 105 Samples
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-              <span className="text-slate-400">False Positive Guard</span>
+            <div className="rounded-xl border border-white/10 bg-[#050608] p-3">
+              <span className="text-neutral-400">False Positive Guard</span>
               <p className="font-mono text-sm font-bold text-emerald-300">
                 Negation-Aware
               </p>
@@ -223,7 +223,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Moderation Queue */}
-      <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+      <section className="space-y-3 rounded-2xl border border-white/10 bg-neutral-950/75 p-5">
         <h2 className="text-sm font-semibold text-white">
           Community Report Moderation Queue
         </h2>
@@ -231,7 +231,7 @@ export default function AdminDashboardPage() {
           {data.reports.map((rep) => (
             <div
               key={rep.id}
-              className="flex flex-col justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#050608]/70 p-3.5 sm:flex-row sm:items-center"
             >
               <div className="space-y-1 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
@@ -251,7 +251,7 @@ export default function AdminDashboardPage() {
                     {rep.indicator}
                   </span>
                 </div>
-                <p className="text-slate-400">{rep.description}</p>
+                <p className="text-neutral-400">{rep.description}</p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <button
@@ -277,20 +277,20 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* Rule Toggles */}
-      <section className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+      <section className="space-y-3 rounded-2xl border border-white/10 bg-neutral-950/75 p-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-          <SlidersHorizontal className="h-4 w-4 text-cyan-400" />
+          <SlidersHorizontal className="h-4 w-4 text-lime-400" />
           Live Detection Rule Toggles
         </h2>
         <div className="grid gap-2.5 sm:grid-cols-2">
           {data.rules.map((rule) => (
             <div
               key={rule.rule_code}
-              className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs"
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#050608]/70 px-3.5 py-2.5 text-xs"
             >
               <div>
                 <p className="font-semibold text-white">{rule.name}</p>
-                <p className="font-mono text-[10px] text-slate-400">
+                <p className="font-mono text-[10px] text-neutral-400">
                   {rule.rule_code} • {rule.category} • {rule.points} pts
                 </p>
               </div>
@@ -301,7 +301,7 @@ export default function AdminDashboardPage() {
                   "rounded-lg px-2.5 py-1 text-[11px] font-semibold",
                   rule.active
                     ? "bg-emerald-500/20 text-emerald-300"
-                    : "bg-slate-800 text-slate-400"
+                    : "bg-neutral-900 text-neutral-400"
                 )}
               >
                 {rule.active ? "Active" : "Disabled"}
@@ -312,18 +312,18 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* Audit Logs */}
-      <section className="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+      <section className="space-y-2 rounded-2xl border border-white/10 bg-neutral-950/75 p-5">
         <h2 className="text-sm font-semibold text-white">Admin Audit Trail</h2>
-        <div className="space-y-1.5 font-mono text-[11px] text-slate-300">
+        <div className="space-y-1.5 font-mono text-[11px] text-neutral-300">
           {data.audit_logs.slice(0, 10).map((log) => (
             <div
               key={log.id}
-              className="flex flex-wrap justify-between gap-2 rounded-lg bg-slate-950/60 px-3 py-1.5"
+              className="flex flex-wrap justify-between gap-2 rounded-lg bg-[#050608]/60 px-3 py-1.5"
             >
               <span>
                 [{log.actor_label}] {log.action}
               </span>
-              <span className="text-slate-500">
+              <span className="text-neutral-500">
                 {new Date(log.created_at).toLocaleString()}
               </span>
             </div>

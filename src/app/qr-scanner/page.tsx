@@ -164,14 +164,14 @@ export default function QrScannerPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <section className="space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 text-xs font-medium text-lime-300">
           <QrCode className="h-3.5 w-3.5" />
           QR Code (&ldquo;Quishing&rdquo;) &amp; UPI Payment Trap Inspector
         </div>
         <h1 className="text-2xl font-bold text-white sm:text-3xl">
           Inspect QR Codes Before Scanning With Your Payment App
         </h1>
-        <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
           Upload any QR image (decoded 100% locally in your browser via{" "}
           <code>jsQR</code>) or paste a UPI/QR payload to reveal hidden outgoing
           payment debits and phishing links before money leaves your account.
@@ -179,18 +179,18 @@ export default function QrScannerPage() {
       </section>
 
       <div className="cyber-panel-3d space-y-5 rounded-2xl p-5 sm:p-6">
-        <div className="space-y-2 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5">
+        <div className="space-y-2 rounded-xl border border-white/10/80 bg-[#050608]/60 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-1.5 font-medium text-cyan-300">
+            <div className="flex items-center gap-1.5 font-medium text-lime-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Presentation Demo Kit (Select QR preset):</span>
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-neutral-300">
               <input
                 type="checkbox"
                 checked={autoRunPreset}
                 onChange={(e) => setAutoRunPreset(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 text-cyan-500"
+                className="h-3.5 w-3.5 rounded border-white/25 bg-neutral-950 accent-lime-400"
               />
               <Zap className="h-3 w-3 text-amber-400" />
               <span>1-Click Auto-Analyze</span>
@@ -202,10 +202,10 @@ export default function QrScannerPage() {
                 key={p.label}
                 type="button"
                 onClick={() => applyPreset(p)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-cyan-400/60 hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15/80 bg-neutral-950/90 px-2.5 py-1 text-[11px] text-neutral-100 transition hover:border-lime-400/60 hover:text-lime-200"
               >
                 <span>{p.label}</span>
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-cyan-300">
+                <span className="rounded bg-neutral-900 px-1.5 py-0.5 text-[9px] text-lime-300">
                   {p.badge}
                 </span>
               </button>
@@ -213,19 +213,19 @@ export default function QrScannerPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-dashed border-cyan-500/35 bg-slate-950/75 p-4">
+        <div className="rounded-xl border border-dashed border-lime-400/35 bg-[#050608]/75 p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-white">
-            <Upload className="h-4 w-4 text-cyan-400" />
+            <Upload className="h-4 w-4 text-lime-400" />
             <span>Upload QR Code Image (PNG / JPG / WebP)</span>
           </div>
           <input
             type="file"
             accept="image/*"
             onChange={handleImageUpload}
-            className="mt-2.5 block text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-cyan-300 hover:file:bg-slate-700"
+            className="mt-2.5 block text-xs text-neutral-300 file:mr-3 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-lime-300 hover:file:bg-neutral-800"
           />
           {decoding && (
-            <p className="mt-2 text-xs text-cyan-300">Decoding QR locally...</p>
+            <p className="mt-2 text-xs text-lime-300">Decoding QR locally...</p>
           )}
           {decodeMsg && (
             <p className="mt-2 text-xs text-emerald-300">{decodeMsg}</p>
@@ -234,7 +234,7 @@ export default function QrScannerPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-300">
+            <label className="mb-1 block text-xs font-medium text-neutral-300">
               Decoded QR Payload or UPI Intent URI
             </label>
             <textarea
@@ -242,7 +242,7 @@ export default function QrScannerPage() {
               value={payload}
               onChange={(e) => setPayload(e.target.value)}
               placeholder="upi://pay?pa=example@bank&pn=Name&am=5000&tn=Refund"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-[#050608]/90 p-3 font-mono text-xs text-white placeholder:text-neutral-500 focus:border-lime-400 focus:outline-none"
             />
           </div>
 
@@ -257,12 +257,12 @@ export default function QrScannerPage() {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-300">
               <input
                 type="checkbox"
                 checked={saveHistory}
                 onChange={(e) => setSaveHistory(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-cyan-500"
+                className="h-4 w-4 rounded border-white/25 bg-[#050608] accent-lime-400"
               />
               <span>Save redacted summary to history</span>
             </label>
@@ -270,7 +270,7 @@ export default function QrScannerPage() {
             <button
               type="submit"
               disabled={loading || decoding}
-              className="inline-flex min-w-[192px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-w-[192px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-lime-400 px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-lime-400/15 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>

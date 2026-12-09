@@ -111,21 +111,21 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const currentTitle = ROUTE_TITLES[pathname] ?? "CyberCamp Security Platform";
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#050a16]/95 px-3.5 py-5">
+    <div className="flex h-full flex-col justify-between bg-[#040508]/95 px-3.5 py-5">
       <div className="space-y-6">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-900/70 px-3 py-2.5 shadow-inner"
+          className="flex items-center gap-3 rounded-xl border border-white/15 bg-neutral-950/90 px-3 py-2.5 shadow-inner"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/25 to-blue-600/25 ring-1 ring-cyan-400/40 shadow-lg shadow-cyan-500/15">
-            <ShieldCheck className="h-5 w-5 text-cyan-300" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-lime-400/20 to-white/10 ring-1 ring-lime-400/45 shadow-lg shadow-lime-400/10">
+            <ShieldCheck className="h-5 w-5 text-lime-400" />
           </div>
           <div className="min-w-0">
             <span className="block text-sm font-bold tracking-tight text-white">
               CyberCamp
             </span>
-            <span className="block truncate text-[11px] text-cyan-300/85">
+            <span className="block truncate text-[11px] text-lime-300/90">
               AI Scam Defense Hub
             </span>
           </div>
@@ -134,7 +134,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         <nav className="space-y-5">
           {NAV_GROUPS.map((group) => (
             <div key={group.title} className="space-y-1.5">
-              <p className="px-2.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+              <p className="px-2.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
                 {group.title}
               </p>
               <div className="space-y-1">
@@ -149,14 +149,14 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                       className={cn(
                         "flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-all",
                         active
-                          ? "bg-gradient-to-r from-cyan-500/20 to-blue-500/10 text-cyan-200 ring-1 ring-cyan-400/40 shadow-md shadow-cyan-500/10"
-                          : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                          ? "bg-white/10 text-white ring-1 ring-lime-400/50 shadow-md shadow-lime-400/10"
+                          : "text-neutral-300 hover:bg-white/5 hover:text-white"
                       )}
                     >
                       <Icon
                         className={cn(
                           "h-4 w-4 shrink-0",
-                          active ? "text-cyan-300" : "text-slate-400"
+                          active ? "text-lime-400" : "text-neutral-400"
                         )}
                       />
                       <span className="truncate">{item.label}</span>
@@ -171,12 +171,12 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
       <div className="space-y-3 pt-4">
         {health && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-3 text-[11px]">
-            <div className="flex items-center gap-2 font-semibold text-slate-200">
+          <div className="rounded-xl border border-white/10 bg-neutral-950/90 p-3 text-[11px]">
+            <div className="flex items-center gap-2 font-semibold text-white">
               {health.storage_mode === "supabase" ? (
-                <Database className="h-3.5 w-3.5 text-emerald-400" />
+                <Database className="h-3.5 w-3.5 text-lime-400" />
               ) : (
-                <HardDrive className="h-3.5 w-3.5 text-cyan-400" />
+                <HardDrive className="h-3.5 w-3.5 text-lime-400" />
               )}
               <span>
                 {health.storage_mode === "supabase"
@@ -184,7 +184,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                   : "Local Fallback Mode"}
               </span>
             </div>
-            <p className="mt-1 text-[10px] text-slate-400">
+            <p className="mt-1 text-[10px] text-neutral-400">
               Hybrid Deterministic Engine Online
             </p>
           </div>
@@ -209,7 +209,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full">
-      <aside className="no-print hidden w-64 shrink-0 border-r border-slate-800/80 lg:block">
+      <aside className="no-print hidden w-64 shrink-0 border-r border-white/10 lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">
           {sidebarContent}
         </div>
@@ -218,14 +218,14 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-10 w-68 max-w-[82vw] border-r border-slate-800 shadow-2xl">
+          <div className="relative z-10 w-68 max-w-[82vw] border-r border-white/15 shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="absolute top-3 right-3 rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+              className="absolute top-3 right-3 rounded-lg p-1.5 text-neutral-400 hover:bg-white/10 hover:text-white"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -236,19 +236,19 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="no-print sticky top-0 z-30 border-b border-slate-800/80 bg-[#050a16]/85 backdrop-blur-md">
+        <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-[#040508]/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-200 hover:border-cyan-500/50 lg:hidden"
+                className="rounded-lg border border-white/15 bg-neutral-950 p-2 text-white hover:border-lime-400/50 lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-4 w-4" />
               </button>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-widest text-cyan-400">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-lime-400">
                   CyberCamp Security
                 </p>
                 <h2 className="text-sm font-semibold text-white sm:text-base">
@@ -259,8 +259,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
             <div className="flex flex-wrap items-center gap-2">
               {/* Language Switcher (EN / HI / KN) */}
-              <div className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900/90 px-2 py-1 text-[11px]">
-                <Languages className="h-3.5 w-3.5 text-cyan-400" />
+              <div className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-neutral-950/90 px-2 py-1 text-[11px]">
+                <Languages className="h-3.5 w-3.5 text-lime-400" />
                 {(["en", "hi", "kn"] as SupportedLang[]).map((code) => (
                   <button
                     key={code}
@@ -269,8 +269,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "rounded px-1.5 py-0.5 font-semibold uppercase transition",
                       lang === code
-                        ? "bg-cyan-500 text-slate-950"
-                        : "text-slate-300 hover:text-white"
+                        ? "bg-lime-400 text-black"
+                        : "text-neutral-300 hover:text-white"
                     )}
                   >
                     {code}
@@ -285,19 +285,19 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition",
                   familyMode
-                    ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
-                    : "border-slate-700/80 bg-slate-900/90 text-slate-300 hover:border-cyan-500/50"
+                    ? "border-lime-400/60 bg-lime-400/20 text-lime-200"
+                    : "border-white/15 bg-neutral-950/90 text-neutral-200 hover:border-lime-400/50"
                 )}
               >
-                <HeartHandshake className="h-3.5 w-3.5 text-emerald-400" />
+                <HeartHandshake className="h-3.5 w-3.5 text-lime-400" />
                 <span className="hidden sm:inline">{t.familyModeLabel}</span>
               </button>
 
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-500/50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-neutral-950/90 px-2.5 py-1.5 text-xs font-medium text-white hover:border-lime-400/50"
               >
-                <LogIn className="h-3.5 w-3.5 text-cyan-400" />
+                <LogIn className="h-3.5 w-3.5 text-lime-400" />
                 <span className="hidden md:inline">
                   {userName ?? "Account"}
                 </span>
@@ -314,7 +314,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           </div>
 
           {familyMode && (
-            <div className="border-t border-emerald-500/30 bg-emerald-950/50 px-4 py-2 text-center text-xs font-medium text-emerald-100 sm:text-sm">
+            <div className="border-t border-lime-400/30 bg-lime-950/40 px-4 py-2 text-center text-xs font-medium text-lime-100 sm:text-sm">
               {t.familyBanner}
             </div>
           )}
@@ -322,17 +322,17 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
         <main className="flex-1">{children}</main>
 
-        <footer className="no-print border-t border-slate-800/80 bg-[#040812]/90 py-5 text-xs text-slate-400">
+        <footer className="no-print border-t border-white/10 bg-[#020305]/95 py-5 text-xs text-neutral-400">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p>CyberCamp — {t.tagline}</p>
-            <p className="text-slate-500">
+            <p className="text-neutral-200">CyberCamp — {t.tagline}</p>
+            <p className="text-neutral-400">
               National Cyber Crime Helpline:{" "}
-              <span className="font-semibold text-amber-400">1930</span> •{" "}
+              <span className="font-semibold text-lime-400">1930</span> •{" "}
               <a
                 href="https://cybercrime.gov.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-400 hover:underline"
+                className="text-white underline decoration-lime-400/60 underline-offset-2 hover:text-lime-300"
               >
                 cybercrime.gov.in
               </a>

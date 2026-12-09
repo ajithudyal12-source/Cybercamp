@@ -233,7 +233,7 @@ export default function AppCheckerPage() {
         <h1 className="text-2xl font-bold text-white sm:text-3xl">
           Application Security &amp; Permission Analyzer
         </h1>
-        <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <p className="text-xs leading-relaxed text-neutral-300 sm:text-sm">
           Evaluate suspicious Android apps by installation source, package ID, and
           dangerous permission combinations. Optional APK files are hashed and
           manifest-inspected locally in your browser (never uploaded or executed).
@@ -241,18 +241,18 @@ export default function AppCheckerPage() {
       </section>
 
       <div className="cyber-panel-3d rounded-2xl p-5 sm:p-6">
-        <div className="mb-4 space-y-2 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5">
+        <div className="mb-4 space-y-2 rounded-xl border border-white/10/80 bg-[#050608]/60 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-1.5 font-medium text-cyan-300">
+            <div className="flex items-center gap-1.5 font-medium text-lime-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Presentation Demo Kit (Select app profile):</span>
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-neutral-300">
               <input
                 type="checkbox"
                 checked={autoRunPreset}
                 onChange={(e) => setAutoRunPreset(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 text-cyan-500"
+                className="h-3.5 w-3.5 rounded border-white/25 bg-neutral-950 accent-lime-400"
               />
               <Zap className="h-3 w-3 text-amber-400" />
               <span>1-Click Auto-Analyze</span>
@@ -264,7 +264,7 @@ export default function AppCheckerPage() {
                 key={preset.label}
                 type="button"
                 onClick={() => applyPreset(preset)}
-                className="rounded-lg border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 text-xs text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300"
+                className="rounded-lg border border-white/15 bg-[#050608]/80 px-2.5 py-1.5 text-xs text-neutral-300 hover:border-lime-400/50 hover:text-lime-300"
               >
                 {preset.label}
               </button>
@@ -275,7 +275,7 @@ export default function AppCheckerPage() {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-300">
+              <label className="mb-1 block text-xs font-medium text-neutral-300">
                 Application Name
               </label>
               <input
@@ -283,11 +283,11 @@ export default function AppCheckerPage() {
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="e.g. SBI KYC Update"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 text-sm text-white focus:border-lime-400 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-300">
+              <label className="mb-1 block text-xs font-medium text-neutral-300">
                 Package ID
               </label>
               <input
@@ -295,11 +295,11 @@ export default function AppCheckerPage() {
                 value={packageName}
                 onChange={(e) => setPackageName(e.target.value)}
                 placeholder="e.g. com.example.app"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 font-mono text-sm text-white focus:border-lime-400 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-300">
+              <label className="mb-1 block text-xs font-medium text-neutral-300">
                 Developer / Publisher
               </label>
               <input
@@ -307,11 +307,11 @@ export default function AppCheckerPage() {
                 value={developerName}
                 onChange={(e) => setDeveloperName(e.target.value)}
                 placeholder="e.g. HDFC Bank Ltd. or Unknown"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 text-sm text-white focus:border-lime-400 focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-300">
+              <label className="mb-1 block text-xs font-medium text-neutral-300">
                 Installation Source
               </label>
               <select
@@ -319,7 +319,7 @@ export default function AppCheckerPage() {
                 onChange={(e) =>
                   setInstallSource(e.target.value as AppInstallSource)
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 text-sm text-white focus:border-lime-400 focus:outline-none"
               >
                 <option value="google_play">Google Play Store</option>
                 <option value="apple_app_store">Apple App Store</option>
@@ -334,7 +334,7 @@ export default function AppCheckerPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-neutral-300">
               Requested Permissions ({permissions.length} selected)
             </label>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -348,8 +348,8 @@ export default function AppCheckerPage() {
                     className={cn(
                       "flex flex-col items-start rounded-xl border p-3 text-left transition",
                       selected
-                        ? "border-cyan-500/60 bg-cyan-500/10"
-                        : "border-slate-800 bg-slate-950/70 hover:border-slate-700"
+                        ? "border-lime-400/60 bg-lime-400/10"
+                        : "border-white/10 bg-[#050608]/70 hover:border-white/15"
                     )}
                   >
                     <div className="flex w-full items-center justify-between gap-2">
@@ -365,16 +365,16 @@ export default function AppCheckerPage() {
                               ? "bg-orange-500/20 text-orange-300"
                               : item.risk === "medium"
                                 ? "bg-amber-500/20 text-amber-300"
-                                : "bg-slate-800 text-slate-300"
+                                : "bg-neutral-900 text-neutral-300"
                         )}
                       >
                         {item.risk}
                       </span>
                     </div>
-                    <span className="mt-1 font-mono text-[10px] text-cyan-300/80">
+                    <span className="mt-1 font-mono text-[10px] text-lime-300/80">
                       {item.permission}
                     </span>
-                    <span className="mt-1 text-[11px] text-slate-400">
+                    <span className="mt-1 text-[11px] text-neutral-400">
                       {item.reason}
                     </span>
                   </button>
@@ -384,12 +384,12 @@ export default function AppCheckerPage() {
           </div>
 
           {/* Client-Side APK SHA-256 Hashing */}
-          <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-              <FileCode2 className="h-4 w-4 text-cyan-400" />
+          <div className="space-y-2 rounded-xl border border-white/10 bg-[#050608]/60 p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-100">
+              <FileCode2 className="h-4 w-4 text-lime-400" />
               <span>Optional: Client-Side APK SHA-256 Hash Check</span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-neutral-400">
               Select an `.apk` file to compute its SHA-256 and auto-extract
               <code> AndroidManifest.xml</code> permissions locally in your
               browser (binary is never uploaded to the server).
@@ -399,10 +399,10 @@ export default function AppCheckerPage() {
                 type="file"
                 accept=".apk,.zip,.bin"
                 onChange={handleFileSelect}
-                className="text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-cyan-300 hover:file:bg-slate-700"
+                className="text-xs text-neutral-300 file:mr-3 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-lime-300 hover:file:bg-neutral-800"
               />
               {hashing && (
-                <span className="text-xs text-cyan-300">
+                <span className="text-xs text-lime-300">
                   Hashing &amp; extracting manifest...
                 </span>
               )}
@@ -418,7 +418,7 @@ export default function AppCheckerPage() {
               value={apkHash}
               onChange={(e) => setApkHash(e.target.value)}
               placeholder="Optional 64-character SHA-256 hex digest"
-              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-200 focus:border-cyan-500 focus:outline-none"
+              className="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-1.5 font-mono text-xs text-neutral-100 focus:border-lime-400 focus:outline-none"
             />
           </div>
 
@@ -430,12 +430,12 @@ export default function AppCheckerPage() {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-300">
               <input
                 type="checkbox"
                 checked={saveHistory}
                 onChange={(e) => setSaveHistory(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-cyan-500"
+                className="h-4 w-4 rounded border-white/25 bg-[#050608] accent-lime-400"
               />
               <span>Save redacted summary to history (privacy opt-in)</span>
             </label>
@@ -443,7 +443,7 @@ export default function AppCheckerPage() {
             <button
               type="submit"
               disabled={loading || hashing}
-              className="inline-flex min-w-[192px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-w-[192px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-lime-400 px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-lime-400/15 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>

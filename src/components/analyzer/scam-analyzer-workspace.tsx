@@ -395,8 +395,8 @@ export function ScamAnalyzerWorkspace() {
   return (
     <div className="space-y-6">
       <div className="cyber-panel-3d rounded-2xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
-          <div className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="inline-flex flex-wrap gap-1 rounded-xl border border-white/10 bg-[#050608] p-1">
             <button
               type="button"
               onClick={() => {
@@ -406,8 +406,8 @@ export function ScamAnalyzerWorkspace() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
                 mode === "text"
-                  ? "bg-cyan-500 text-slate-950 shadow"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-lime-400 text-black font-bold shadow"
+                  : "text-neutral-300 hover:text-white"
               )}
             >
               <MessageSquareWarning className="h-4 w-4" />
@@ -422,8 +422,8 @@ export function ScamAnalyzerWorkspace() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
                 mode === "email"
-                  ? "bg-cyan-500 text-slate-950 shadow"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-lime-400 text-black font-bold shadow"
+                  : "text-neutral-300 hover:text-white"
               )}
             >
               <MailWarning className="h-4 w-4" />
@@ -438,8 +438,8 @@ export function ScamAnalyzerWorkspace() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
                 mode === "url"
-                  ? "bg-cyan-500 text-slate-950 shadow"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-lime-400 text-black font-bold shadow"
+                  : "text-neutral-300 hover:text-white"
               )}
             >
               <Link2 className="h-4 w-4" />
@@ -454,8 +454,8 @@ export function ScamAnalyzerWorkspace() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
                 mode === "screenshot"
-                  ? "bg-cyan-500 text-slate-950 shadow"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-lime-400 text-black font-bold shadow"
+                  : "text-neutral-300 hover:text-white"
               )}
             >
               <ImagePlus className="h-4 w-4" />
@@ -463,27 +463,27 @@ export function ScamAnalyzerWorkspace() {
             </button>
           </div>
 
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-neutral-400">
             NLP Semantic + Rule Engine • Zero SSRF
           </span>
         </div>
 
         {/* Built-In Presentation Demo Kit */}
         {mode !== "screenshot" && (
-          <div className="mt-4 space-y-2 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3.5">
+          <div className="mt-4 space-y-2 rounded-xl border border-white/10/80 bg-[#050608]/60 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-1.5 font-medium text-cyan-300">
+              <div className="flex items-center gap-1.5 font-medium text-lime-300">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>
                   Presentation Demo Kit (Click any preset—no typing needed):
                 </span>
               </div>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-slate-300">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-neutral-300">
                 <input
                   type="checkbox"
                   checked={autoRunPreset}
                   onChange={(e) => setAutoRunPreset(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 text-cyan-500"
+                  className="h-3.5 w-3.5 rounded border-white/25 bg-neutral-950 accent-lime-400"
                 />
                 <Zap className="h-3 w-3 text-amber-400" />
                 <span>1-Click Auto-Analyze</span>
@@ -495,10 +495,10 @@ export function ScamAnalyzerWorkspace() {
                   key={preset.label}
                   type="button"
                   onClick={() => applyPreset(preset)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-[11px] text-slate-200 transition hover:border-cyan-400/60 hover:text-cyan-200"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15/80 bg-neutral-950/90 px-2.5 py-1 text-[11px] text-neutral-100 transition hover:border-lime-400/60 hover:text-lime-200"
                 >
                   <span>{preset.label}</span>
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-cyan-300">
+                  <span className="rounded bg-neutral-900 px-1.5 py-0.5 text-[9px] text-lime-300">
                     {preset.badge}
                   </span>
                 </button>
@@ -512,7 +512,7 @@ export function ScamAnalyzerWorkspace() {
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">
+                  <label className="mb-1 block text-xs font-medium text-neutral-300">
                     From / Sender Email Header
                   </label>
                   <input
@@ -520,11 +520,11 @@ export function ScamAnalyzerWorkspace() {
                     value={emailSender}
                     onChange={(e) => setEmailSender(e.target.value)}
                     placeholder="e.g. SBI Support <alerts@gmail.com>"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:border-cyan-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#050608]/90 px-3 py-2 text-xs text-white focus:border-lime-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">
+                  <label className="mb-1 block text-xs font-medium text-neutral-300">
                     Reply-To Header (Optional)
                   </label>
                   <input
@@ -532,12 +532,12 @@ export function ScamAnalyzerWorkspace() {
                     value={emailReplyTo}
                     onChange={(e) => setEmailReplyTo(e.target.value)}
                     placeholder="e.g. collect@evil-domain.xyz"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:border-cyan-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/15 bg-[#050608]/90 px-3 py-2 text-xs text-white focus:border-lime-400 focus:outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-300">
+                <label className="mb-1 block text-xs font-medium text-neutral-300">
                   Email Subject
                 </label>
                 <input
@@ -545,11 +545,11 @@ export function ScamAnalyzerWorkspace() {
                   value={emailSubject}
                   onChange={(e) => setEmailSubject(e.target.value)}
                   placeholder="e.g. Urgent Payroll / KYC Update"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050608]/90 px-3 py-2 text-xs text-white focus:border-lime-400 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-300">
+                <label className="mb-1 block text-xs font-medium text-neutral-300">
                   Email Body or Raw HTML (Detects Hidden Prompt Injections &amp; Phishing)
                 </label>
                 <textarea
@@ -557,19 +557,19 @@ export function ScamAnalyzerWorkspace() {
                   value={emailBody}
                   onChange={(e) => setEmailBody(e.target.value)}
                   placeholder="Paste email text or raw HTML (including hidden div/white-text prompt injections)..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050608]/90 p-3 text-xs text-white placeholder:text-neutral-500 focus:border-lime-400 focus:outline-none"
                 />
               </div>
             </div>
           ) : mode === "screenshot" ? (
             <div className="space-y-3">
-              <div className="rounded-xl border border-dashed border-cyan-500/40 bg-slate-950/80 p-4">
+              <div className="rounded-xl border border-dashed border-lime-400/40 bg-[#050608]/80 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-white">
                       Upload Scam Screenshot or Fake Court Warrant (PNG / JPG)
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-neutral-400">
                       OCR runs locally in your browser via Tesseract.js—your
                       screenshot image never leaves your device.
                     </p>
@@ -578,7 +578,7 @@ export function ScamAnalyzerWorkspace() {
                     type="button"
                     disabled={ocrRunning}
                     onClick={() => void handleSampleCourtNotice()}
-                    className="rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 disabled:opacity-50"
+                    className="rounded-lg border border-lime-400/40 bg-lime-400/15 px-3 py-1.5 text-xs font-semibold text-lime-200 hover:bg-lime-400/20 disabled:opacity-50"
                   >
                     Generate Sample Fake CBI Notice
                   </button>
@@ -588,11 +588,11 @@ export function ScamAnalyzerWorkspace() {
                   type="file"
                   accept="image/*"
                   onChange={handleScreenshotUpload}
-                  className="mt-3 block text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 py-1.5 file:text-xs file:font-semibold file:text-cyan-300 hover:file:bg-slate-700"
+                  className="mt-3 block text-xs text-neutral-300 file:mr-3 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-3 py-1.5 file:text-xs file:font-semibold file:text-lime-300 hover:file:bg-neutral-800"
                 />
 
                 {ocrStatus && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs text-cyan-300">
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-lime-300">
                     {ocrRunning && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                     <span>{ocrStatus}</span>
                   </p>
@@ -600,7 +600,7 @@ export function ScamAnalyzerWorkspace() {
               </div>
 
               {previewUrl && (
-                <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-2">
+                <div className="overflow-hidden rounded-xl border border-white/10 bg-[#050608] p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={previewUrl}
@@ -611,7 +611,7 @@ export function ScamAnalyzerWorkspace() {
               )}
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-300">
+                <label className="mb-1 block text-xs font-medium text-neutral-300">
                   Extracted Screenshot Text (Editable before re-scanning)
                 </label>
                 <textarea
@@ -619,7 +619,7 @@ export function ScamAnalyzerWorkspace() {
                   value={textInput}
                   onChange={(e) => setTextInput(e.target.value)}
                   placeholder="OCR-extracted text from the screenshot will appear here..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050608]/90 p-3 text-sm text-white placeholder:text-neutral-500 focus:border-lime-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -627,7 +627,7 @@ export function ScamAnalyzerWorkspace() {
             <div>
               <label
                 htmlFor="scam-text-input"
-                className="mb-1.5 block text-xs font-medium text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-neutral-300"
               >
                 Paste suspicious SMS, WhatsApp message, email, or call transcript
               </label>
@@ -637,14 +637,14 @@ export function ScamAnalyzerWorkspace() {
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
                 placeholder="Example: Your package couldn't be delivered today, pay 50 rupees fee urgently on this link..."
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className="w-full rounded-xl border border-white/15 bg-[#050608]/90 p-3.5 text-sm text-white placeholder:text-neutral-500 focus:border-lime-400 focus:outline-none focus:ring-1 focus:ring-lime-400"
               />
             </div>
           ) : (
             <div>
               <label
                 htmlFor="scam-url-input"
-                className="mb-1.5 block text-xs font-medium text-slate-300"
+                className="mb-1.5 block text-xs font-medium text-neutral-300"
               >
                 Enter suspicious website link or domain (parsed locally, never visited)
               </label>
@@ -654,7 +654,7 @@ export function ScamAnalyzerWorkspace() {
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
                 placeholder="https://example-verify-kyc.xyz/login"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-3 font-mono text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className="w-full rounded-xl border border-white/15 bg-[#050608]/90 px-3.5 py-3 font-mono text-sm text-white placeholder:text-neutral-500 focus:border-lime-400 focus:outline-none focus:ring-1 focus:ring-lime-400"
               />
             </div>
           )}
@@ -670,12 +670,12 @@ export function ScamAnalyzerWorkspace() {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-300">
               <input
                 type="checkbox"
                 checked={saveHistory}
                 onChange={(e) => setSaveHistory(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-cyan-500 focus:ring-cyan-500"
+                className="h-4 w-4 rounded border-white/25 bg-[#050608] accent-lime-400 focus:ring-lime-400"
               />
               <span>Save redacted summary to history (privacy opt-in)</span>
             </label>
@@ -683,7 +683,7 @@ export function ScamAnalyzerWorkspace() {
             <button
               type="submit"
               disabled={loading || ocrRunning}
-              className="inline-flex min-w-[192px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-w-[192px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-lime-400 px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-lime-400/15 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>

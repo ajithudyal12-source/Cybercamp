@@ -62,29 +62,29 @@ export default function SimulatorPage() {
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 text-xs font-medium text-lime-300">
             <Gamepad2 className="h-3.5 w-3.5" />
             Interactive Scam Simulator
           </div>
           <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
             Spot the Scam Before You Click
           </h1>
-          <p className="text-xs text-slate-400 sm:text-sm">
+          <p className="text-xs text-neutral-400 sm:text-sm">
             Evaluate realistic SMS, WhatsApp Digital Arrest, and APK scenarios.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs">
+          <div className="rounded-xl border border-white/10 bg-neutral-950 px-3.5 py-2 text-xs">
             Score:{" "}
-            <span className="font-bold text-cyan-300">
+            <span className="font-bold text-lime-300">
               {correctCount}/{SIMULATOR_SCENARIOS.length}
             </span>
           </div>
           <button
             type="button"
             onClick={resetSimulator}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-300 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-neutral-300 hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Restart
@@ -104,9 +104,9 @@ export default function SimulatorPage() {
               className={cn(
                 "h-2.5 flex-1 rounded-full transition",
                 i === index
-                  ? "bg-cyan-400"
+                  ? "bg-lime-400"
                   : ans === undefined
-                    ? "bg-slate-800"
+                    ? "bg-neutral-900"
                     : ans === sc.isScam
                       ? "bg-emerald-500"
                       : "bg-rose-500"
@@ -118,18 +118,18 @@ export default function SimulatorPage() {
       </div>
 
       {/* Scenario Card */}
-      <div className="space-y-5 rounded-2xl border border-slate-800 bg-slate-900/75 p-6 shadow-xl">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 text-xs">
-          <span className="rounded-full bg-slate-800 px-2.5 py-1 font-medium text-cyan-300">
+      <div className="space-y-5 rounded-2xl border border-white/10 bg-neutral-950/75 p-6 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 text-xs">
+          <span className="rounded-full bg-neutral-900 px-2.5 py-1 font-medium text-lime-300">
             Scenario {index + 1} of {SIMULATOR_SCENARIOS.length} •{" "}
             {current.channel}
           </span>
-          <span className="font-mono text-slate-400">
+          <span className="font-mono text-neutral-400">
             From: {current.sender}
           </span>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-relaxed text-slate-100">
+        <div className="rounded-xl border border-white/10 bg-[#050608] p-4 text-sm leading-relaxed text-white">
           {current.message}
         </div>
 
@@ -177,14 +177,14 @@ export default function SimulatorPage() {
                 </>
               )}
             </div>
-            <p className="text-xs leading-relaxed text-slate-200">
+            <p className="text-xs leading-relaxed text-neutral-100">
               {current.explanation}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {current.indicators.map((ind) => (
                 <span
                   key={ind}
-                  className="rounded-md bg-slate-900/90 px-2 py-1 text-[11px] text-slate-300 ring-1 ring-slate-700"
+                  className="rounded-md bg-neutral-950/90 px-2 py-1 text-[11px] text-neutral-300 ring-1 ring-white/15"
                 >
                   • {ind}
                 </span>
@@ -198,11 +198,11 @@ export default function SimulatorPage() {
             type="button"
             disabled={index === 0}
             onClick={() => setIndex((i) => Math.max(0, i - 1))}
-            className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300 disabled:opacity-40"
+            className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-neutral-300 disabled:opacity-40"
           >
             Previous
           </button>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-neutral-400">
             Completed: {answeredCount}/{SIMULATOR_SCENARIOS.length}
             {scoreSaved ? " (Saved to Dashboard)" : ""}
           </span>
@@ -212,7 +212,7 @@ export default function SimulatorPage() {
             onClick={() =>
               setIndex((i) => Math.min(SIMULATOR_SCENARIOS.length - 1, i + 1))
             }
-            className="rounded-lg bg-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 disabled:opacity-40"
+            className="rounded-lg bg-lime-400 px-3.5 py-1.5 text-xs font-semibold text-black disabled:opacity-40"
           >
             Next Scenario
           </button>

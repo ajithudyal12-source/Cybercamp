@@ -39,7 +39,7 @@ export default function DigitalArrestPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-lime-400 hover:text-lime-300"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Scam Analyzer
@@ -49,14 +49,14 @@ export default function DigitalArrestPage() {
         </span>
       </div>
 
-      <section className="rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-950/30 to-slate-900/90 p-6 sm:p-8">
+      <section className="rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-950/30 to-black/95 p-6 sm:p-8">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-1 h-7 w-7 shrink-0 text-rose-400" />
           <div>
             <h1 className="text-2xl font-bold text-white sm:text-3xl">
               Digital Arrest Awareness &amp; Emergency Response
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-200">
+            <p className="mt-2 text-sm leading-relaxed text-neutral-100">
               India&apos;s National Cyber Crime Coordination Centre (I4C) clearly
               states: <strong>there is NO concept of &ldquo;digital arrest&rdquo;
               under Indian law</strong>. No police agency, CBI, ED, or court
@@ -77,7 +77,7 @@ export default function DigitalArrestPage() {
           {RED_FLAGS.map((flag) => (
             <div
               key={flag.title}
-              className="rounded-xl border border-slate-800 bg-slate-900/70 p-4"
+              className="rounded-xl border border-white/10 bg-neutral-950/70 p-4"
             >
               <div className="flex items-center gap-2 text-amber-400">
                 <AlertOctagon className="h-4 w-4 shrink-0" />
@@ -85,7 +85,7 @@ export default function DigitalArrestPage() {
                   {flag.title}
                 </h3>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-xs leading-relaxed text-neutral-300">
                 {flag.detail}
               </p>
             </div>
@@ -99,7 +99,7 @@ export default function DigitalArrestPage() {
             <CheckCircle2 className="h-4 w-4" />
             What Real Authorities Actually Do
           </h3>
-          <ul className="mt-3 space-y-2 text-xs text-slate-300">
+          <ul className="mt-3 space-y-2 text-xs text-neutral-300">
             <li>• Issue formal physical/official notices with verifiable case records.</li>
             <li>• Never ask you to transfer savings for &ldquo;verification&rdquo; or &ldquo;audit&rdquo;.</li>
             <li>• Never isolate you on video calls or prohibit speaking to family or counsel.</li>
@@ -111,7 +111,7 @@ export default function DigitalArrestPage() {
             <XCircle className="h-4 w-4" />
             What Real Authorities NEVER Do
           </h3>
-          <ul className="mt-3 space-y-2 text-xs text-slate-300">
+          <ul className="mt-3 space-y-2 text-xs text-neutral-300">
             <li>• Never place anyone under &ldquo;digital custody&rdquo; over WhatsApp/Skype.</li>
             <li>• Never demand UPI, RTGS, or cryptocurrency transfers to drop charges.</li>
             <li>• Never request OTPs, netbanking passwords, or CVV numbers.</li>
@@ -121,7 +121,7 @@ export default function DigitalArrestPage() {
 
       <section
         id="emergency"
-        className="rounded-2xl border border-cyan-500/30 bg-slate-900/80 p-6"
+        className="rounded-2xl border border-lime-400/30 bg-neutral-950/80 p-6"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
@@ -131,7 +131,7 @@ export default function DigitalArrestPage() {
                 Emergency Help — India Cyber Crime Helpline: 1930
               </h2>
             </div>
-            <p className="text-xs leading-relaxed text-slate-300">
+            <p className="text-xs leading-relaxed text-neutral-300">
               1. Hang up immediately. 2. Inform a trusted family member. 3. If you
               transferred money or shared OTPs, call <strong>1930</strong> right
               away to freeze fraudulent fund trails and file a complaint online.
@@ -142,7 +142,7 @@ export default function DigitalArrestPage() {
               href="https://cybercrime.gov.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-lime-400 px-4 py-2 text-xs font-semibold text-black hover:bg-lime-300"
             >
               <span>National Cyber Crime Portal</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -151,7 +151,7 @@ export default function DigitalArrestPage() {
               href="https://www.cert-in.org.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-neutral-900 px-4 py-2 text-xs font-semibold text-neutral-100 hover:bg-neutral-800"
             >
               <span>CERT-In</span>
               <ExternalLink className="h-3.5 w-3.5" />

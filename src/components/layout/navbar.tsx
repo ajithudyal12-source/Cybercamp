@@ -54,17 +54,17 @@ export function Navbar() {
   ];
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-slate-800/80 bg-[#060a13]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-white/10/80 bg-[#060a13]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/15 ring-1 ring-cyan-400/40">
-            <ShieldCheck className="h-5 w-5 text-cyan-400" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/15 ring-1 ring-lime-400/45">
+            <ShieldCheck className="h-5 w-5 text-lime-400" />
           </div>
           <div>
             <span className="block text-base font-bold tracking-tight text-white">
               CyberCamp
             </span>
-            <span className="block text-[11px] text-slate-400">
+            <span className="block text-[11px] text-neutral-400">
               Think Before You Click
             </span>
           </div>
@@ -81,8 +81,8 @@ export function Navbar() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm",
                   active
-                    ? "bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-500/40"
-                    : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
+                    ? "bg-lime-400/15 text-lime-300 ring-1 ring-lime-400/40"
+                    : "text-neutral-300 hover:bg-neutral-900/80 hover:text-white"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -104,13 +104,13 @@ export function Navbar() {
                 "hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 md:inline-flex",
                 health.storage_mode === "supabase"
                   ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30"
-                  : "bg-slate-800/90 text-slate-300 ring-slate-700"
+                  : "bg-neutral-900/90 text-neutral-300 ring-white/15"
               )}
             >
               {health.storage_mode === "supabase" ? (
                 <Database className="h-3 w-3" />
               ) : (
-                <HardDrive className="h-3 w-3 text-cyan-400" />
+                <HardDrive className="h-3 w-3 text-lime-400" />
               )}
               {health.storage_mode === "supabase"
                 ? "Supabase Connected"

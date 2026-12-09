@@ -87,20 +87,20 @@ export default function DashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-white">
-            <LayoutDashboard className="h-6 w-6 text-cyan-400" />
+            <LayoutDashboard className="h-6 w-6 text-lime-400" />
             Security Analytics &amp; Overview
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-neutral-400">
             Active storage backend:{" "}
-            <span className="font-mono text-cyan-300">{storageMode}</span>
+            <span className="font-mono text-lime-300">{storageMode}</span>
           </p>
         </div>
 
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-500/50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-neutral-950 px-3.5 py-2 text-xs font-semibold text-neutral-100 hover:border-lime-400/50"
         >
-          <LogIn className="h-3.5 w-3.5 text-cyan-400" />
+          <LogIn className="h-3.5 w-3.5 text-lime-400" />
           Account / Supabase Auth
         </Link>
       </div>
@@ -108,49 +108,49 @@ export default function DashboardPage() {
       {/* Stat Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="cyber-card-3d rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>Saved Opt-In Scans</span>
-            <Activity className="h-4 w-4 text-cyan-400" />
+            <Activity className="h-4 w-4 text-lime-400" />
           </div>
           <p className="mt-2 text-3xl font-bold text-white">{scans.length}</p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[11px] text-neutral-400">
             Redacted summaries stored
           </p>
         </div>
 
         <div className="cyber-card-3d rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>High / Critical Threats</span>
             <AlertTriangle className="h-4 w-4 text-rose-400" />
           </div>
           <p className="mt-2 text-3xl font-bold text-rose-300">
             {threatsDetected}
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[11px] text-neutral-400">
             Flagged by deterministic rules
           </p>
         </div>
 
         <div className="cyber-card-3d rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>Scam Simulator Score</span>
             <Gamepad2 className="h-4 w-4 text-emerald-400" />
           </div>
           <p className="mt-2 text-3xl font-bold text-emerald-300">
             {simScore ? `${simScore.correct}/${simScore.total}` : "Not run"}
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[11px] text-neutral-400">
             Practice scenario mastery
           </p>
         </div>
 
         <div className="cyber-card-3d rounded-2xl p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>Engine Eval Precision</span>
-            <ShieldCheck className="h-4 w-4 text-cyan-400" />
+            <ShieldCheck className="h-4 w-4 text-lime-400" />
           </div>
-          <p className="mt-2 text-3xl font-bold text-cyan-300">100%</p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-2 text-3xl font-bold text-lime-300">100%</p>
+          <p className="mt-1 text-[11px] text-neutral-400">
             99.0% accuracy across 105 samples
           </p>
         </div>
@@ -174,11 +174,11 @@ export default function DashboardPage() {
             const pct = Math.round((count / maxRisk) * 100);
             return (
               <div key={item.key} className="space-y-1 text-xs">
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-neutral-300">
                   <span>{item.label}</span>
                   <span className="font-mono">{count}</span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-900">
                   <div
                     className={`h-full rounded-full ${item.color}`}
                     style={{ width: `${pct}%` }}
@@ -194,26 +194,26 @@ export default function DashboardPage() {
             Scans by Input Channel
           </h2>
           <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-              <span className="text-[11px] text-slate-400">Text / SMS / OCR</span>
+            <div className="rounded-xl border border-white/10 bg-[#050608]/75 p-3">
+              <span className="text-[11px] text-neutral-400">Text / SMS / OCR</span>
               <p className="mt-1 font-mono text-xl font-bold text-white">
                 {channelCounts.text}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-              <span className="text-[11px] text-slate-400">URL Structure</span>
-              <p className="mt-1 font-mono text-xl font-bold text-cyan-300">
+            <div className="rounded-xl border border-white/10 bg-[#050608]/75 p-3">
+              <span className="text-[11px] text-neutral-400">URL Structure</span>
+              <p className="mt-1 font-mono text-xl font-bold text-lime-300">
                 {channelCounts.url}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-              <span className="text-[11px] text-slate-400">QR / UPI Intents</span>
+            <div className="rounded-xl border border-white/10 bg-[#050608]/75 p-3">
+              <span className="text-[11px] text-neutral-400">QR / UPI Intents</span>
               <p className="mt-1 font-mono text-xl font-bold text-emerald-300">
                 {channelCounts.qr}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
-              <span className="text-[11px] text-slate-400">App / APK Profiles</span>
+            <div className="rounded-xl border border-white/10 bg-[#050608]/75 p-3">
+              <span className="text-[11px] text-neutral-400">App / APK Profiles</span>
               <p className="mt-1 font-mono text-xl font-bold text-amber-300">
                 {channelCounts.app}
               </p>
@@ -228,10 +228,10 @@ export default function DashboardPage() {
           href="/"
           className="cyber-card-3d flex items-center gap-3 rounded-xl p-4"
         >
-          <ShieldCheck className="h-5 w-5 text-cyan-400" />
+          <ShieldCheck className="h-5 w-5 text-lime-400" />
           <div>
             <p className="text-sm font-semibold text-white">Text, URL &amp; OCR</p>
-            <p className="text-[11px] text-slate-400">Phishing &amp; Digital Arrest</p>
+            <p className="text-[11px] text-neutral-400">Phishing &amp; Digital Arrest</p>
           </div>
         </Link>
         <Link
@@ -241,7 +241,7 @@ export default function DashboardPage() {
           <QrCode className="h-5 w-5 text-emerald-400" />
           <div>
             <p className="text-sm font-semibold text-white">QR &amp; UPI Trap</p>
-            <p className="text-[11px] text-slate-400">Inspect payment QRs</p>
+            <p className="text-[11px] text-neutral-400">Inspect payment QRs</p>
           </div>
         </Link>
         <Link
@@ -251,7 +251,7 @@ export default function DashboardPage() {
           <Smartphone className="h-5 w-5 text-amber-400" />
           <div>
             <p className="text-sm font-semibold text-white">App &amp; APK Check</p>
-            <p className="text-[11px] text-slate-400">Manifest &amp; permissions</p>
+            <p className="text-[11px] text-neutral-400">Manifest &amp; permissions</p>
           </div>
         </Link>
         <Link
@@ -261,17 +261,17 @@ export default function DashboardPage() {
           <BookOpen className="h-5 w-5 text-rose-400" />
           <div>
             <p className="text-sm font-semibold text-white">Emergency Triage</p>
-            <p className="text-[11px] text-slate-400">What should I do now?</p>
+            <p className="text-[11px] text-neutral-400">What should I do now?</p>
           </div>
         </Link>
         <Link
           href="/quizzes"
           className="cyber-card-3d flex items-center gap-3 rounded-xl p-4"
         >
-          <Award className="h-5 w-5 text-purple-400" />
+          <Award className="h-5 w-5 text-lime-400" />
           <div>
             <p className="text-sm font-semibold text-white">Certification Quiz</p>
-            <p className="text-[11px] text-slate-400">Earn awareness certificate</p>
+            <p className="text-[11px] text-neutral-400">Earn awareness certificate</p>
           </div>
         </Link>
         <Link
@@ -281,27 +281,27 @@ export default function DashboardPage() {
           <Megaphone className="h-5 w-5 text-rose-300" />
           <div>
             <p className="text-sm font-semibold text-white">Community Feed</p>
-            <p className="text-[11px] text-slate-400">Report &amp; browse alerts</p>
+            <p className="text-[11px] text-neutral-400">Report &amp; browse alerts</p>
           </div>
         </Link>
         <Link
           href="/simulator"
           className="cyber-card-3d flex items-center gap-3 rounded-xl p-4"
         >
-          <Gamepad2 className="h-5 w-5 text-cyan-300" />
+          <Gamepad2 className="h-5 w-5 text-lime-300" />
           <div>
             <p className="text-sm font-semibold text-white">Scam Simulator</p>
-            <p className="text-[11px] text-slate-400">Interactive scenarios</p>
+            <p className="text-[11px] text-neutral-400">Interactive scenarios</p>
           </div>
         </Link>
         <Link
           href="/admin"
           className="cyber-card-3d flex items-center gap-3 rounded-xl p-4"
         >
-          <Shield className="h-5 w-5 text-blue-400" />
+          <Shield className="h-5 w-5 text-white" />
           <div>
             <p className="text-sm font-semibold text-white">Admin Console</p>
-            <p className="text-[11px] text-slate-400">Moderation &amp; rules</p>
+            <p className="text-[11px] text-neutral-400">Moderation &amp; rules</p>
           </div>
         </Link>
       </div>
@@ -310,19 +310,19 @@ export default function DashboardPage() {
       <div className="cyber-panel-3d space-y-3 rounded-2xl p-5">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <History className="h-4 w-4 text-cyan-400" />
+            <History className="h-4 w-4 text-lime-400" />
             Recent Saved Scans
           </h2>
           <Link
             href="/history"
-            className="text-xs font-medium text-cyan-400 hover:text-cyan-300"
+            className="text-xs font-medium text-lime-400 hover:text-lime-300"
           >
             View All History →
           </Link>
         </div>
 
         {scans.length === 0 ? (
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-neutral-400">
             No saved scans yet. Enable &ldquo;Save redacted summary to history&rdquo;
             on any analyzer to track results here.
           </p>
@@ -331,13 +331,13 @@ export default function DashboardPage() {
             {scans.slice(0, 5).map((s) => (
               <div
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#050608]/70 px-3.5 py-2.5 text-xs"
               >
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-slate-800 px-2 py-0.5 font-mono uppercase text-cyan-300">
+                  <span className="rounded bg-neutral-900 px-2 py-0.5 font-mono uppercase text-lime-300">
                     {s.input_type}
                   </span>
-                  <span className="max-w-md truncate text-slate-200">
+                  <span className="max-w-md truncate text-neutral-100">
                     {s.redacted_preview}
                   </span>
                 </div>

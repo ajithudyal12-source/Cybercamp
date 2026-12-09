@@ -83,14 +83,14 @@ export default function CommunityPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
       <section className="space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 text-xs font-medium text-lime-300">
           <Megaphone className="h-3.5 w-3.5" />
           Community Threat Intelligence &amp; Verified Advisories
         </div>
         <h1 className="text-2xl font-bold text-white sm:text-3xl">
           Community Scam Reporting &amp; Verified Alert Feed
         </h1>
-        <p className="text-xs text-slate-300 sm:text-sm">
+        <p className="text-xs text-neutral-300 sm:text-sm">
           Report anonymized scam patterns for moderator review and browse
           admin-verified threats targeting ordinary users.
         </p>
@@ -98,11 +98,11 @@ export default function CommunityPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         {/* Submit Report Form */}
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6">
+        <section className="rounded-2xl border border-white/10 bg-neutral-950/75 p-5 sm:p-6">
           <h2 className="text-base font-bold text-white">
             Submit Anonymized Scam Pattern
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-neutral-400">
             Phone numbers, PANs, and long account digits are redacted
             automatically before storage.
           </p>
@@ -110,7 +110,7 @@ export default function CommunityPage() {
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs text-slate-300">
+                <label className="mb-1 block text-xs text-neutral-300">
                   Threat Category
                 </label>
                 <select
@@ -118,7 +118,7 @@ export default function CommunityPage() {
                   onChange={(e) =>
                     setCategory(e.target.value as ReportCategory)
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 text-xs text-white focus:border-lime-400 focus:outline-none"
                 >
                   <option value="phishing">Phishing / Fake KYC</option>
                   <option value="digital_arrest">Digital Arrest Scam</option>
@@ -128,13 +128,13 @@ export default function CommunityPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-slate-300">
+                <label className="mb-1 block text-xs text-neutral-300">
                   Channel
                 </label>
                 <select
                   value={channel}
                   onChange={(e) => setChannel(e.target.value as ReportChannel)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 text-xs text-white focus:border-lime-400 focus:outline-none"
                 >
                   <option value="sms">SMS</option>
                   <option value="whatsapp">WhatsApp</option>
@@ -147,7 +147,7 @@ export default function CommunityPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs text-slate-300">
+              <label className="mb-1 block text-xs text-neutral-300">
                 Suspicious Indicator (Domain, App Name, or Impersonated Agency)
               </label>
               <input
@@ -156,12 +156,12 @@ export default function CommunityPage() {
                 value={indicator}
                 onChange={(e) => setIndicator(e.target.value)}
                 placeholder="e.g. Fake CBI video call or xyz-kyc-alert.xyz"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050608] px-3 py-2 text-xs text-white focus:border-lime-400 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs text-slate-300">
+              <label className="mb-1 block text-xs text-neutral-300">
                 Describe the Scam Tactics
               </label>
               <textarea
@@ -170,7 +170,7 @@ export default function CommunityPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe what the scammer asked for (e.g., threatened account block, demanded secrecy, sent APK)..."
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white focus:border-cyan-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#050608] p-3 text-xs text-white focus:border-lime-400 focus:outline-none"
               />
             </div>
 
@@ -191,7 +191,7 @@ export default function CommunityPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-lime-400 px-4 py-2.5 text-xs font-semibold text-black hover:bg-lime-300 disabled:opacity-60"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -213,8 +213,8 @@ export default function CommunityPage() {
           </div>
 
           {loading ? (
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-xs text-slate-300">
-              <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
+            <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-neutral-950/60 p-6 text-xs text-neutral-300">
+              <Loader2 className="h-4 w-4 animate-spin text-lime-400" />
               <span>Loading verified advisories...</span>
             </div>
           ) : (
@@ -222,14 +222,14 @@ export default function CommunityPage() {
               {alerts.map((alert) => (
                 <article
                   key={alert.id}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4"
+                  className="rounded-2xl border border-white/10 bg-neutral-950/70 p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-2">
                       <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 font-semibold uppercase text-rose-300">
                         {alert.category.replace("_", " ")}
                       </span>
-                      <span className="rounded bg-slate-800 px-2 py-0.5 font-mono uppercase text-cyan-300">
+                      <span className="rounded bg-neutral-900 px-2 py-0.5 font-mono uppercase text-lime-300">
                         {alert.channel}
                       </span>
                     </div>
@@ -238,11 +238,11 @@ export default function CommunityPage() {
                   <h3 className="mt-2 font-mono text-sm font-semibold text-white">
                     {alert.indicator}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-300">
                     {alert.description}
                   </p>
                   {alert.moderator_notes && (
-                    <p className="mt-2 text-[11px] text-slate-400">
+                    <p className="mt-2 text-[11px] text-neutral-400">
                       Moderator note: {alert.moderator_notes}
                     </p>
                   )}
