@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CyberCamp Safety Assistant</title>
+    <style>
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #060b16;
+        color: #e2e8f0;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        color: #22d3ee;
+      }
+      p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        border: none;
+        border-radius: 8px;
+        background: #06b6d4;
+        color: #020617;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #22d3ee;
+      }
+      #result {
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #1e293b;
+        background: #0f172a;
+        font-size: 12px;
+        display: none;
+      }
+      .score {
+        font-size: 18px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .meta {
+        font-size: 11px;
+        color: #38bdf8;
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CyberCamp Browser Guard</h1>
+    <p>Scan the active page URL or view your last right-click check.</p>
+    <button id="scan-tab">Check Current Tab URL</button>
+    <div id="result"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

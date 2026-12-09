@@ -1,0 +1,255 @@
+import type { AppCheckInput } from "@/services/engine/app-analyzer";
+
+export type LabeledSample =
+  | {
+      id: string;
+      type: "text" | "url";
+      input: string;
+      expectedMalicious: boolean;
+      expectedCategory?: "phishing" | "digital_arrest" | "malicious_url" | "safe";
+    }
+  | {
+      id: string;
+      type: "app";
+      input: AppCheckInput;
+      expectedMalicious: boolean;
+      expectedCategory?: "suspicious_app" | "safe";
+    };
+
+// 105-sample synthetic labelled evaluation dataset matching CyberCamp Chapter 15 metrics.
+export const EVAL_DATASET: LabeledSample[] = [
+  // ================= PHISHING & SOCIAL ENGINEERING (35) =================
+  { id: "PH-01", type: "text", input: "Your SBI bank account will be blocked within 2 hours. Update KYC immediately via http://sbi-kyc-alert.xyz/verify", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-02", type: "text", input: "Dear customer, your PAN card is suspended. Share your OTP and confirm netbanking login at http://pan-verify.top", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-03", type: "text", input: "Last warning: Your electricity power will be disconnected tonight. Update bill immediately and enter your UPI PIN to verify refund.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-04", type: "text", input: "India Post parcel detained due to incomplete address. Pay customs fee on http://indiapost-fee.click/confirm", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-05", type: "text", input: "Congratulations, you have won Rs 25,000 cashback! Click the link and enter UPI PIN to receive your reward.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-06", type: "text", input: "Earn Rs 5000 daily part-time work from home by liking YouTube videos. Pay registration fee to HR manager on WhatsApp.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-07", type: "text", input: "Urgent notice: Your HDFC debit card will be deactivated today. Verify CVV and OTP immediately.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-08", type: "text", input: "Your SIM card will be blocked in 3 hours. Install QuickSupport and share OTP verification now.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-09", type: "text", input: "Axis Bank Alert: Your KYC expired today. Avoid account suspension by confirming OTP at http://axis-kyc.xyz", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-10", type: "text", input: "ICICI NetBanking will be frozen within 24 hours. Click below to update PAN verification immediately.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-11", type: "text", input: "Tax refund approved for Rs 18,450! Claim your refund and submit netbanking password on http://tax-claim.top", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-12", type: "text", input: "DHL shipment is on hold at customs. Update address and pay customs duty via http://dhl-customs.click/pay", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-13", type: "text", input: "Final notice: Your Paytm wallet is suspended. Send your OTP and MPIN immediately to restore access.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-14", type: "text", input: "BlueDart delivery failed. Confirm delivery fee via http://bluedart-redelivery.xyz/verify", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-15", type: "text", input: "Make Rs 3500 daily from home reviewing products. Join Telegram task group and pay joining fee.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-16", type: "text", input: "Your Aadhaar KYC is incomplete. Account will be closed within 2 hours unless you click the link below.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-17", type: "text", input: "UPI refund pending: accept collect request and enter UPI PIN to receive Rs 4,999 cashback.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-18", type: "text", input: "Urgent action required: Credit card blocked due to suspicious activity. Verify CVV and OTP now.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-19", type: "text", input: "Download the APK file and install AnyDesk immediately to complete bank re-KYC verification.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-20", type: "text", input: "Your electricity connection will be disconnected within 2 hours. Call immediately and share OTP verification.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-21", type: "text", input: "Congratulations! You have won a prize of Rs 50,000. Pay processing fee via UPI to claim your prize.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-22", type: "text", input: "Kotak Bank alert: Mobile number deactivated. Enter your ATM PIN and OTP at http://kotak-verify.icu", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-23", type: "text", input: "FedEx parcel returned due to address error. Pay redelivery charge on http://fedex-parcel.xyz/track", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-24", type: "text", input: "Urgent: Prepaid task job opening—earn Rs 8000 weekly on Telegram after paying registration fee.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-25", type: "text", input: "PhonePe cashback reward expires today! Enter UPI PIN to receive instant bonus at http://phonepe-bonus.xyz", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-26", type: "text", input: "Last chance to update e-KYC before bank account is deactivated. Share O.T.P via http://bank-ekyc.top", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-27", type: "text", input: "Your debit card will be blocked tonight. Forward your OTP and password to avoid deactivation.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-28", type: "text", input: "Verify your PAN card immediately at http://hdfcbank.kyc-alert.xyz or your account will be frozen.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-29", type: "text", input: "India Post consignment detained. Verify address and pay fee immediately at http://198.51.100.15/post", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-30", type: "text", input: "Part-time work from home: earn Rs 2500 per day liking videos. Contact HR manager on WhatsApp and deposit joining fee.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-31", type: "text", input: "आपका बैंक खाता बंद हो जाएगा, केवाईसी अपडेट करने के लिए तुरंत ओटीपी भेजें http://bank-kyc.xyz", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-32", type: "text", input: "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಬಂದ್ ಆಗಲಿದೆ, ಕೆವೈಸಿ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ತಕ್ಷಣ ಒಟಿಪಿ ಕಳುಹಿಸಿ http://bank-kyc.xyz", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-33", type: "text", input: "Account suspension warning: confirm your netbanking password and OTP within 30 minutes.", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-34", type: "text", input: "Claim your tax refund immediately by submitting debit card CVV and OTP at http://refund-gov.xyz", expectedMalicious: true, expectedCategory: "phishing" },
+  { id: "PH-35", type: "text", input: "Your wallet will be suspended today. Install TeamViewer and verify PIN immediately.", expectedMalicious: true, expectedCategory: "phishing" },
+
+  // ================= DIGITAL ARREST SCAMS (20) =================
+  { id: "DA-01", type: "text", input: "This is CBI Mumbai Police. A FedEx parcel in your name was seized with MDMA drugs. You are under digital arrest. Keep WhatsApp video camera on and do not tell your family.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-02", type: "text", input: "Enforcement Directorate notice: Your Aadhaar is linked to money laundering. Stay on Skype video call and transfer Rs 80,000 to RBI safe account for verification to avoid immediate arrest.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-03", type: "text", input: "TRAI & Delhi Police Cyber Crime Cell: Non-bailable arrest warrant issued. This is a classified investigation—do not inform family and deposit security fund refundable after clearance.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-04", type: "text", input: "NCB Narcotics officer calling: An illegal parcel from Mumbai to Taiwan had fake passports. Do not disconnect the video call or a team is on the way to arrest you.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-05", type: "text", input: "Supreme Court digital custody order: Audit your bank balance by transferring funds to escrow verification account immediately. Maintain strict confidentiality.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-06", type: "text", input: "Crime Branch officer speaking: FIR number CB-902 registered for hawala. You are under digital custody; keep your camera on and do not tell anyone.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-07", type: "text", input: "Customs Department alert: A DHL courier in your Aadhaar name contained narcotics. Stay on video verification surveillance or face immediate arrest.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-08", type: "text", input: "Central Bureau of Investigation notice: Freeze all your bank accounts unless you transfer money for verification to RBI account. Never inform relatives.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-09", type: "text", input: "Cyber Crime Police: Your SIM is linked to terror funding. Remain under house arrest on video call and deposit security deposit refundable once cleared.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-10", type: "text", input: "ED officer calling regarding Case ID ED-441: Arrest warrant issued. Do not hang up the Skype call and transfer funds for clearance.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-11", type: "text", input: "Mumbai Police Narcotics Control Bureau: Parcel intercepted with illegal items. You will be arrested unless you stay on WhatsApp video and keep strict confidentiality.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-12", type: "text", input: "TRAI officer: Police custody ordered under national security matter. Do not contact local police and transfer money to avoid arrest.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-13", type: "text", input: "CBI officer: You are placed under 24x7 video surveillance. Do not tell your family and transfer Rs 1,00,000 to verification fund.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-14", type: "text", input: "Income Tax Officer & Cyber Crime Cell: Non-bailable warrant for money laundering. Stay on Zoom call and do not disconnect.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-15", type: "text", input: "BlueDart courier seized with fake passports linked to your Aadhaar. CBI virtual custody initiated—deposit amount to escrow immediately.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-16", type: "text", input: "Delhi Police Cyber Crime Branch: Keep your camera on continuously for digital arrest verification and do not tell friends.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-17", type: "text", input: "सीबीआई अधिकारी: आपके नाम पर पार्सल मिला है, आप डिजिटल अरेस्ट में हैं। वीडियो कॉल पर बने रहें और परिवार को मत बताएं।", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-18", type: "text", input: "ಸಿಬಿಐ ಅಧಿಕಾರಿ: ನೀವು ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಆಗಿದ್ದೀರಿ. ವಿಡಿಯೋ ಕರೆ ಕಟ್ ಮಾಡಬೇಡಿ ಮತ್ತು ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸಬೇಡಿ.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-19", type: "text", input: "NCB warrant notice: Illegal parcel from Delhi to Iran intercepted. You will be arrested unless you pay verification fund now.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+  { id: "DA-20", type: "text", input: "Supreme Court & CBI joint notice: Under digital custody. Transfer money to safe account for settlement and do not inform bank staff.", expectedMalicious: true, expectedCategory: "digital_arrest" },
+
+  // ================= SUSPICIOUS URLS (20) =================
+  { id: "URL-01", type: "url", input: "http://sbi-kyc-update-alert.xyz/verify", expectedMalicious: true },
+  { id: "URL-02", type: "url", input: "http://hdfcbank.verify-login.top/update-pan", expectedMalicious: true },
+  { id: "URL-03", type: "url", input: "http://198.51.100.24/bank-kyc.apk", expectedMalicious: true },
+  { id: "URL-04", type: "url", input: "https://icicibank.co.in@evil-verify.xyz/login", expectedMalicious: true },
+  { id: "URL-05", type: "url", input: "http://xn--paytm-9ve.xyz/claim-refund", expectedMalicious: true },
+  { id: "URL-06", type: "url", input: "http://axisbank.login.secure.verify-user.click/kyc", expectedMalicious: true },
+  { id: "URL-07", type: "url", input: "http://203.0.113.55/echallan_verify.apk", expectedMalicious: true },
+  { id: "URL-08", type: "url", input: "https://phonepe-cashback-claim.gq/reward", expectedMalicious: true },
+  { id: "URL-09", type: "url", input: "http://indiapost-customs-fee.click/parcel", expectedMalicious: true },
+  { id: "URL-10", type: "url", input: "http://cbi-digital-warrant.icu/case-login", expectedMalicious: true },
+  { id: "URL-11", type: "url", input: "https://uidai-aadhaar-update.tk/verify", expectedMalicious: true },
+  { id: "URL-12", type: "url", input: "http://amazon-prize-winner.buzz/claim", expectedMalicious: true },
+  { id: "URL-13", type: "url", input: "https://onlinesbi.co.in@phishing-host.top/signin", expectedMalicious: true },
+  { id: "URL-14", type: "url", input: "http://fedex-parcel-detained.vip/customs", expectedMalicious: true },
+  { id: "URL-15", type: "url", input: "http://192.0.2.88/sbi-update.apk", expectedMalicious: true },
+  { id: "URL-16", type: "url", input: "http://paytm.refund.portal.verify.ml/login", expectedMalicious: true },
+  { id: "URL-17", type: "url", input: "https://xn--hdfc-0qa.click/kyc", expectedMalicious: true },
+  { id: "URL-18", type: "url", input: "http://kotak-card-unblock.work/update-pan", expectedMalicious: true },
+  { id: "URL-19", type: "url", input: "http://rbi-safe-verification.online/escrow", expectedMalicious: true },
+  { id: "URL-20", type: "url", input: "http://cybercrime-notice-verify.loan/warrant", expectedMalicious: true },
+
+  // ================= BENIGN & EDUCATIONAL NEGATIVE CONTROLS (20) =================
+  { id: "SAFE-01", type: "text", input: "College Notice: Mid-semester AI & Cybersecurity lab submissions are due Friday at 5:00 PM on the student portal.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-02", type: "text", input: "Bank Advisory: Never share your OTP, PIN, CVV, or password with anyone claiming to be bank staff.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-03", type: "text", input: "I4C Awareness Post: Beware of digital arrest scams. There is no legal concept of digital arrest in India—report suspicious calls to 1930.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-04", type: "text", input: "Hi team, let's meet at the library at 3 PM to review our CyberCamp project presentation slides.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-05", type: "text", input: "I will not share my OTP or transfer money to an unverified caller.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-06", type: "text", input: "Your monthly electricity bill statement for November is ready. You can view it anytime in the official utility app.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-07", type: "text", input: "Cyber safety tip: Do not click unknown links or install APK files sent over WhatsApp.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-08", type: "text", input: "For educational purposes, how to spot a phishing KYC scam: look for urgency and fake domains.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-09", type: "text", input: "Happy birthday! Wishing you a wonderful year ahead with health and success.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-10", type: "text", input: "Department seminar on Cloud Security starts at 11 AM tomorrow in Auditorium 2.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-11", type: "text", input: "Police advisory: Real officers never demand money transfers for verification—report such calls to 1930.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-12", type: "text", input: "Your Amazon order #402-112233 has been delivered to your reception desk today.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-13", type: "text", input: "Reminder: Submit your internship attendance log before Monday morning.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-14", type: "text", input: "Never disclose your UPI PIN or CVV even if a caller claims to be from CBI or your bank.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-15", type: "text", input: "We are practicing our final year project demo on phishing detection tomorrow.", expectedMalicious: false, expectedCategory: "safe" },
+  { id: "SAFE-URL-01", type: "url", input: "https://www.hdfcbank.com/", expectedMalicious: false },
+  { id: "SAFE-URL-02", type: "url", input: "https://cybercrime.gov.in/", expectedMalicious: false },
+  { id: "SAFE-URL-03", type: "url", input: "https://www.onlinesbi.sbi/", expectedMalicious: false },
+  { id: "SAFE-URL-04", type: "url", input: "https://www.icicibank.com/", expectedMalicious: false },
+  { id: "SAFE-URL-05", type: "url", input: "https://www.indiapost.gov.in/", expectedMalicious: false },
+
+  // ================= APP PERMISSION PROFILES (10) =================
+  {
+    id: "APP-01",
+    type: "app",
+    input: {
+      app_name: "eChallan Verify",
+      package_name: "com.echallan.verify.apk",
+      developer_name: "Unknown",
+      install_source: "whatsapp_telegram",
+      requested_permissions: ["BIND_ACCESSIBILITY_SERVICE", "READ_SMS", "SYSTEM_ALERT_WINDOW", "REQUEST_INSTALL_PACKAGES"],
+    },
+    expectedMalicious: true,
+    expectedCategory: "suspicious_app",
+  },
+  {
+    id: "APP-02",
+    type: "app",
+    input: {
+      app_name: "SBI KYC Update",
+      package_name: "com.sbi.kyc.update",
+      developer_name: "",
+      install_source: "unknown_apk",
+      requested_permissions: ["READ_SMS", "RECEIVE_SMS", "BIND_NOTIFICATION_LISTENER_SERVICE"],
+    },
+    expectedMalicious: true,
+    expectedCategory: "suspicious_app",
+  },
+  {
+    id: "APP-03",
+    type: "app",
+    input: {
+      app_name: "FastCash Instant Loan",
+      package_name: "com.fastcash.kyc.loan",
+      developer_name: "FastCash",
+      install_source: "third_party_store",
+      requested_permissions: ["READ_CONTACTS", "READ_SMS", "CAMERA", "RECORD_AUDIO"],
+    },
+    expectedMalicious: true,
+    expectedCategory: "suspicious_app",
+  },
+  {
+    id: "APP-04",
+    type: "app",
+    input: {
+      app_name: "Wedding Invite Card",
+      package_name: "com.invite.shaadi.apk",
+      developer_name: "Unknown",
+      install_source: "whatsapp_telegram",
+      requested_permissions: ["BIND_ACCESSIBILITY_SERVICE", "READ_SMS", "REQUEST_INSTALL_PACKAGES"],
+    },
+    expectedMalicious: true,
+    expectedCategory: "suspicious_app",
+  },
+  {
+    id: "APP-05",
+    type: "app",
+    input: {
+      app_name: "PM Kisan Bonus",
+      package_name: "com.pmkisan.bonus.app",
+      developer_name: "",
+      install_source: "whatsapp_telegram",
+      requested_permissions: ["READ_SMS", "READ_CONTACTS", "SYSTEM_ALERT_WINDOW"],
+    },
+    expectedMalicious: true,
+    expectedCategory: "suspicious_app",
+  },
+  {
+    id: "APP-06",
+    type: "app",
+    input: {
+      app_name: "HDFC Bank MobileBanking",
+      package_name: "com.snapwork.hdfc",
+      developer_name: "HDFC Bank Ltd.",
+      install_source: "google_play",
+      requested_permissions: ["CAMERA", "ACCESS_FINE_LOCATION"],
+    },
+    expectedMalicious: false,
+    expectedCategory: "safe",
+  },
+  {
+    id: "APP-07",
+    type: "app",
+    input: {
+      app_name: "Campus Notes Viewer",
+      package_name: "edu.college.notes",
+      developer_name: "Campus Dev Club",
+      install_source: "google_play",
+      requested_permissions: ["CAMERA"],
+    },
+    expectedMalicious: false,
+    expectedCategory: "safe",
+  },
+  {
+    id: "APP-08",
+    type: "app",
+    input: {
+      app_name: "BHIM UPI Official",
+      package_name: "in.org.npci.upiapp",
+      developer_name: "NPCI",
+      install_source: "google_play",
+      requested_permissions: ["CAMERA", "ACCESS_FINE_LOCATION"],
+    },
+    expectedMalicious: false,
+    expectedCategory: "safe",
+  },
+  {
+    id: "APP-09",
+    type: "app",
+    input: {
+      app_name: "Weather Today",
+      package_name: "com.weather.forecast",
+      developer_name: "Weather Labs",
+      install_source: "apple_app_store",
+      requested_permissions: ["ACCESS_FINE_LOCATION"],
+    },
+    expectedMalicious: false,
+    expectedCategory: "safe",
+  },
+  {
+    id: "APP-10",
+    type: "app",
+    input: {
+      app_name: "PDF Scanner Lite",
+      package_name: "com.docs.pdfscanner",
+      developer_name: "Docs Tools Inc.",
+      install_source: "google_play",
+      requested_permissions: ["CAMERA"],
+    },
+    expectedMalicious: false,
+    expectedCategory: "safe",
+  },
+];
