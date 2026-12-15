@@ -1,0 +1,298 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap");
+
+/* Cyber Camp B2B SaaS Design System — Strict 60-30-10 Grading */
+.cc-saas-root {
+  --bg-obsidian: #0a0f1c;
+  --surface-armor: #162033;
+  --border-armor: #24324d;
+  --accent-cyan: #00f0ff;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --font-cc-heading: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-cc-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cc-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-cc-body), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cc-saas-root h1,
+.cc-saas-root h2,
+.cc-saas-root h3,
+.cc-saas-root h4 {
+  font-family: var(--font-cc-heading), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.cc-saas-root .cc-mono {
+  font-family: var(--font-cc-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cc-saas-root .cc-cyan {
+  color: var(--accent-cyan);
+}
+
+.cc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.cc-btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.cc-btn-lg {
+  padding: 14px 24px;
+  font-size: 15px;
+}
+
+.cc-btn-full {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.cc-btn-primary {
+  background-color: var(--accent-cyan);
+  color: var(--bg-obsidian);
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35), 0 8px 24px -8px rgba(0, 240, 255, 0.45);
+}
+
+.cc-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--accent-cyan), 0 12px 28px -6px rgba(0, 240, 255, 0.55);
+}
+
+.cc-btn-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-armor);
+}
+
+.cc-btn-ghost:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px -6px rgba(0, 240, 255, 0.28);
+}
+
+/* Sticky Navbar */
+.cc-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(22, 32, 51, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-armor);
+}
+
+.cc-nav-inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-armor);
+}
+
+.cc-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.cc-nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.16s ease;
+}
+
+.cc-nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.cc-hero {
+  padding: 72px 0 64px 0;
+}
+
+.cc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.cc-hero-copy,
+.cc-hero-mockup,
+.cc-bento-card,
+.cc-pricing-card {
+  min-width: 0;
+}
+
+.cc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--surface-armor);
+  border: 1px solid var(--border-armor);
+  font-size: 11px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.cc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.cc-hero-title {
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.08;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.cc-hero-subtitle {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+.cc-hero-mockup {
+  background-color: var(--surface-armor);
+  border: 1px solid var(--border-armor);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.75);
+}
+
+.cc-mockup-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: var(--bg-obsidian);
+  border-bottom: 1px solid var(--border-armor);
+}
+
+.cc-progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--surface-armor);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-armor);
+}
+
+.cc-progress-fill {
+  height: 100%;
+  background-color: var(--accent-cyan);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+.cc-bento-grid,
+.cc-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cc-bento-card,
+.cc-pricing-card {
+  background-color: var(--surface-armor);
+  border: 1px solid var(--border-armor);
+  border-radius: 16px;
+  padding: 28px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cc-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 20px 40px -24px rgba(0, 240, 255, 0.28);
+}
+
+.cc-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border-armor);
+}
+
+@media (max-width: 1024px) {
+  .cc-hero-grid,
+  .cc-bento-grid,
+  .cc-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  .cc-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-container {
+    padding: 0 16px;
+  }
+  .cc-nav-links {
+    display: none;
+  }
+  .cc-hero {
+    padding: 40px 0;
+  }
+  .cc-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

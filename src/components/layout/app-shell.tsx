@@ -61,6 +61,7 @@ const NAV_GROUPS = [
       { href: "/dashboard", label: "Security Dashboard", icon: LayoutDashboard },
       { href: "/history", label: "Opt-In Scan History", icon: History },
       { href: "/admin", label: "Admin Console", icon: Shield },
+      { href: "/enterprise", label: "Enterprise B2B SaaS", icon: ShieldCheck },
     ],
   },
 ];
@@ -109,6 +110,10 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   }, []);
 
   const currentTitle = ROUTE_TITLES[pathname] ?? "CyberCamp Security Platform";
+
+  if (pathname === "/enterprise") {
+    return <>{children}</>;
+  }
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-[#040508]/95 px-3.5 py-5">
@@ -292,6 +297,14 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 <HeartHandshake className="h-3.5 w-3.5 text-lime-400" />
                 <span className="hidden sm:inline">{t.familyModeLabel}</span>
               </button>
+
+              <Link
+                href="/enterprise"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-lime-400/40 bg-lime-400/10 px-2.5 py-1.5 text-xs font-semibold text-lime-300 transition hover:bg-lime-400/20"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-lime-400" />
+                <span className="hidden sm:inline">B2B SaaS</span>
+              </Link>
 
               <Link
                 href="/login"
